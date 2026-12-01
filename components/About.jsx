@@ -1,18 +1,21 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 
 const skills = [
-  "Python (Pandas, NumPy)",
-  "SQL (MySQL)",
+  "HR Automation",
+  "Process Automation",
   "Power BI",
-  "Matplotlib",
-  "Seaborn",
-  "Data Cleaning",
-  "EDA",
-  "Machine Learning",
-  "Git/GitHub",
+  "Data Analysis",
+  "Data Visualization",
+  "Dashboard Development",
+  "Process Optimization",
+  "Digital Transformation",
+  "Microsoft Power Platform",
   "Microsoft Office 365",
+  "SharePoint",
+  "Git/GitHub",
 ];
 
 const fadeUp = {
@@ -52,10 +55,16 @@ export default function About() {
             viewport={{ once: true }}
             custom={0}
           >
-            I am <span className="font-semibold text-white">Melika Niaz</span>, a
-Master’s student in <span className="font-semibold">Data and Discourse
-Studies at TU Darmstadt</span> with a background in languages and
-communication. I am passionate about <span className="font-semibold">data analysis, SQL, and data visualization</span>, and enjoy transforming complex datasets into clear, actionable insights using Python, Power BI, and dashboards. I look forward to collaborating with you and contributing my skills to meaningful data projects.
+            I am{" "}
+            <span className="font-semibold text-white">Melika Niaz</span>, a
+            Master’s student in{" "}
+            <span className="font-semibold">
+              Data and Discourse Studies at TU Darmstadt
+            </span>
+            , with a strong interest in the intersection of data, automation,
+            and technology. My academic background in languages and
+            communication has shaped my analytical thinking and
+            problem-solving approach.
           </motion.p>
 
           <motion.p
@@ -65,15 +74,15 @@ communication. I am passionate about <span className="font-semibold">data analys
             viewport={{ once: true }}
             custom={1}
           >
-            I work confidently with{" "}
-            <span className="font-semibold">Python (Pandas, NumPy)</span>,{" "}
-            <span className="font-semibold">SQL (MySQL)</span>, and{" "}
-            <span className="font-semibold">Power BI</span>, applying them to tasks
-            such as <span className="font-semibold">data cleaning, exploratory
-            analysis, and dashboard creation</span>. My experience also includes{" "}
-            <span className="font-semibold">machine learning, EDA, and automating
-            reporting processes</span>, bridging the gap between data exploration
-            and impactful visualization.
+            Through my experience in{" "}
+            <span className="font-semibold">
+              HR automation, data analysis, and digital solutions
+            </span>
+            , I have developed a passion for using technology to optimize
+            processes, transform data into meaningful insights, and create
+            smarter workflows. I enjoy working with tools such as{" "}
+            <span className="font-semibold">Power BI</span> to support
+            reporting, visualization, and data-driven decision-making.
           </motion.p>
 
           <motion.p
@@ -83,13 +92,11 @@ communication. I am passionate about <span className="font-semibold">data analys
             viewport={{ once: true }}
             custom={2}
           >
-            In every project, I focus on{" "}
-            <span className="font-semibold">clarity, precision, and collaboration</span>,
-            while combining technical skills with creativity to design effective and
-            scalable solutions. I am now seeking a{" "}
-            <span className="font-semibold">six-month mandatory internship</span> to
-            apply my skills, grow as a data professional, and contribute to
-            meaningful data-driven projects.
+            I am particularly interested in exploring innovative technologies,
+            improving business processes, and developing practical solutions
+            that connect data with real-world needs. I value continuous
+            learning, creativity, and collaboration in building efficient and
+            meaningful digital solutions.
           </motion.p>
         </div>
 
@@ -131,8 +138,8 @@ communication. I am passionate about <span className="font-semibold">data analys
           custom={skills.length * 0.03 + 0.6}
           className="mt-16 max-w-3xl mx-auto text-center text-gray-300 italic"
         >
-          “Data is not just numbers; it is the language of stories waiting to be
-          discovered.”
+          “Technology turns ideas into solutions, and data turns solutions
+          into insights.”
         </motion.blockquote>
       </div>
 

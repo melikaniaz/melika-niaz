@@ -1,17 +1,18 @@
-"use client";
+
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 import Image from "next/image";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-[100svh] flex items-center bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 overflow-hidden pt-28 md:pt-32 pb-12"
+      className="relative w-full min-h-[100svh] flex items-center bg-gradient-to-r from-purple-900 via-isndigo-900 to-blue-900 overflow-hidden pt-28 md:pt-32 pb-12"
       aria-label="Hero"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center px-6">
+
         {/* Left Side - Text */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -24,13 +25,16 @@ export default function Hero() {
           </h1>
 
           <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4">
-            Data Analyst
+            Data, Automation & Technology
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white/90 max-w-2xl mb-4">
-            I am a Master’s student in Data and Discourse Studies at TU Darmstadt with a strong background in languages and communication. I am passionate about data analysis, SQL, and data visualization, and enjoy transforming complex datasets into clear, actionable insights using Python, Power BI, and dashboards. I look forward to collaborating with you and contributing my skills to meaningful data projects.
-
-
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white/90 max-w-2xl mb-6">
+            I am a Master’s student in Data and Discourse Studies at TU
+            Darmstadt, passionate about the intersection of data,
+            automation, and technology. Through my experience in HR
+            automation and digital solutions, I enjoy using technology
+            to optimize processes, transform data into meaningful insights,
+            and create smarter workflows.
           </p>
 
           {/* Education Badge */}
@@ -44,17 +48,18 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9 }}
-          className="flex justify-center sm:mt-4"
+          className="flex justify-center items-center sm:mt-4"
         >
           <Image
             src="/hero-img.png"
             alt="Melika Niaz portrait"
-            className="rounded-2xl shadow-2xl object-cover"
-            width={400}
-            height={400}
+            width={600}
+            height={900}
             priority
+            className="w-full max-w-[480px] h-auto object-contain"
           />
         </motion.div>
+
       </div>
     </section>
   );
