@@ -7,64 +7,56 @@ import { HiOutlineExternalLink } from "react-icons/hi";
 
 export const projects = [
   {
-    id: "ev-population",
-    title: "Electric Vehicle Population Analysis",
+    id: "leadnow-buddy-matching",
+    context: "T-Systems Internship · HR Automation",
+    title: "LeadNow Buddy Matching Automation",
     description:
-      "Full workflow analysis on the Electric Vehicle Population Dataset: data cleaning, EDA, visualizations, and automated reporting into PowerPoint.",
-    image: "/projects/ElectricCarDebate7.jpg",
-    tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "PowerPoint", "Jupyter Notebook"],
-    github: "https://github.com/melikaniaz/ev-population-analysis",
-    demo: "#"
+      "End-to-end automation of a buddy program for new leaders: bilingual (EN/DE) SharePoint registration forms feed 13 Power Automate flows that build masterlists and send branded confirmations. A Python script scores buddy–leader compatibility and assigns pairs; downstream flows read the results, update SharePoint and send match notifications. Also set up robot (RPA) execution on a VDI, troubleshot Excel COM and sync issues, and wrote the handover documentation.",
+    tags: ["Power Automate", "Python", "Pandas", "SharePoint", "RPA", "Excel", "Process Automation"],
   },
   {
-    id: "air-travel-dashboard",
-    title: "Air Travel Dashboard",
+    id: "hr-compliance-sync",
+    context: "T-Systems Internship · Power Automate",
+    title: "HR Solution Roadmap & Compliance Sync",
     description:
-      "Identified airlines with the highest number of flights, compared average ticket prices , visualized market share, and highlighted flight networks.",
-    image: "/projects/air_travel_dashboard.png",
-    tags: ["MySQL", "Database queries and views", "Power BI Desktop", "Dashboard and visualization", "Evaluation and interactive demo UI"],
-    github: "https://github.com/melikaniaz/-Air-Travel-Dashboard",
-    demo: "#"
+      "Power Automate flows that keep an HR solution roadmap and a compliance assessment list in sync: new roadmap items automatically create a linked assessment (status Pending), and later status changes flow back to the roadmap. Fixed field mappings between test and production, debugged lookups and loops, and imported the managed solution into production.",
+    tags: ["Power Automate", "SharePoint", "Power Platform", "Data Quality", "Governance"],
+  },
+  {
+    id: "hr-ai-idea-hub",
+    context: "T-Systems Internship · Power Apps",
+    title: "HR AI Idea Hub",
+    description:
+      "Power Apps application for collecting and assessing AI ideas in HR. Built multi-screen workflows from idea details through strategy, scope, benefits, assessment and roadmap decision, connected to SharePoint with save/update logic, admin views and an improved UI.",
+    tags: ["Power Apps", "SharePoint", "Low-Code", "AI Use Cases"],
   },
   {
     id: "adventureworks-bi",
     title: "AdventureWorks Sales & Customer Insights",
     description:
-      "Complete Business Intelligence pipeline on the AdventureWorks sample database.",
+      "Complete Business Intelligence pipeline on the AdventureWorks sample database: SQL extraction and transformation, a Power BI data model with DAX measures, and sales and customer KPI dashboards.",
     image: "/projects/Aw.png",
-    tags: ["SQL", "MySQL", "Power BI", "Data Visualization", "Business Intelligence (BI)", "ETL", "AdventureWorks Dataset", "KPIs", "Customer Insights", "Sales Dashboard", "Data Modeling", "DAX"],
+    tags: ["SQL", "MySQL", "Power BI", "DAX", "ETL", "Data Modeling", "KPIs"],
     github: "https://github.com/melikaniaz/AdventureWorks-Sales-Insights",
-    demo: "#"
   },
   {
-  id: "bmw-worldwide-sales",
-  title: "BMW Worldwide Sales (2010–2024)",
-  description:
-    "Power BI dashboard analyzing global BMW KPIs: total revenue, sales volume, electric growth, regional sales trends, and fuel type insights.",
-  image: "/projects/Bmw.png",
-  tags: ["Power BI", "Data Visualization", "KPIs", "DAX", "Business Insights"],
-  github: "https://github.com/melikaniaz/BMW-Worldwide-Sales-2010-2024-",
-  demo: "#"
-},
+    id: "air-travel-dashboard",
+    title: "Air Travel Dashboard",
+    description:
+      "Identified airlines with the highest number of flights, compared average ticket prices, visualized market share, and highlighted flight networks.",
+    image: "/projects/air_travel_dashboard.png",
+    tags: ["MySQL", "SQL Views", "Power BI", "Data Visualization"],
+    github: "https://github.com/melikaniaz/-Air-Travel-Dashboard",
+  },
   {
     id: "pharma-atc-kpi",
     title: "Pharma ATC Portfolio & KPI Dashboard",
     description:
-      "Power BI dashboard on a 6‑year pharmaceutical sales dataset (2014–2019, ATC level), tracking total sales, YoY growth, portfolio coverage, and ATC market share to support portfolio decisions in a life‑science context.",
+      "Power BI dashboard on a 6-year pharmaceutical sales dataset (2014–2019, ATC level), tracking total sales, YoY growth, portfolio coverage, and ATC market share to support portfolio decisions in a life-science context.",
     image: "/projects/pharma.png",
-    tags: ["Power BI", "KPIs", "DAX", "Pharma Sales", "ATC Classification", "Data Visualization"],
+    tags: ["Power BI", "DAX", "KPIs", "Pharma Sales", "Data Visualization"],
     github: "https://github.com/melikaniaz/Pharma-ATC-Portfolio-KPI-Dashboard",
-    demo: "#"
-  }
-  
-  ,{ id: "powerbi-retail",
-    title: "Retail Sales Dashboard",
-    description: "Multi-page Power BI dashboard...",
-    image: "/projects/sa.png",
-    tags: ["Power BI", "DAX", "Power Query"],
-    github: "https://github.com/melikaniaz/powerbi-retail-dashboard",
-    demo: "#"
-  }
+  },
 ];
 
 const fadeUp = {
@@ -107,12 +99,24 @@ function ProjectCard({ proj, index }) {
               />
             </div>
           ) : (
-            <div className="h-56 md:h-72 w-full rounded-xl bg-gradient-to-br from-fuchsia-600/30 via-purple-600/30 to-indigo-600/30" />
+            <div className="h-56 md:h-72 w-full rounded-xl bg-gradient-to-br from-fuchsia-600/30 via-purple-600/30 to-indigo-600/30 flex flex-col items-center justify-center text-center px-6">
+              <span className="text-white/90 text-xl md:text-2xl font-semibold">
+                {proj.title}
+              </span>
+              <span className="mt-2 text-sm text-gray-300">
+                Internal project · code and data confidential
+              </span>
+            </div>
           )}
         </div>
 
         {/* Content */}
         <div className="md:w-1/2 p-6 md:p-8 text-white">
+          {proj.context && (
+            <p className="text-sm uppercase tracking-wide text-pink-300 mb-2">
+              {proj.context}
+            </p>
+          )}
           <h3 className="text-2xl md:text-3xl font-bold mb-3">
             {proj.title}
           </h3>
@@ -145,7 +149,7 @@ function ProjectCard({ proj, index }) {
                 <span>Github</span>
               </a>
             )}
-            {proj.demo && (
+            {proj.demo && proj.demo !== "#" && (
               <a
                 href={proj.demo}
                 target="_blank"

@@ -5,48 +5,9 @@ import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import { HiOutlineExternalLink } from "react-icons/hi";
 
-export const defaultProjects = [
-  {
-    id: "ev-population",
-    title: "Electric Vehicle Population Analysis",
-    description:
-      "Full workflow analysis on the Electric Vehicle Population Dataset: data cleaning, EDA, visualizations, and automated reporting into PowerPoint.",
-    image: "/projects/ElectricCarDebate7.jpg",
-    tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "PowerPoint", "Jupyter Notebook"],
-    github: "https://github.com/melikaniaz/ev-population-analysis",
-    demo: "#"
-  },
-  {
-    id: "air-travel-dashboard",
-    title: "Air Travel Dashboard",
-    description:
-      "Identified airlines with the highest number of flights, compared average ticket prices , visualized market share, and highlighted flight networks.",
-    image: "/projects/air_travel_dashboard.png",
-    tags: ["MySQL", "Database queries and views", "Power BI Desktop", "Dashboard and visualization", "Evaluation and interactive demo UI"],
-    github: "https://github.com/melikaniaz/-Air-Travel-Dashboard",
-    demo: "#"
-  },
-  {
-    id: "adventureworks-bi",
-    title: "AdventureWorks Sales & Customer Insights",
-    description:
-      "Complete Business Intelligence pipeline on the AdventureWorks sample database.",
-    image: "/projects/Aw.png",
-    tags: ["SQL", "MySQL", "Power BI", "Data Visualization", "Business Intelligence (BI)", "ETL", "AdventureWorks Dataset", "KPIs", "Customer Insights", "Sales Dashboard", "Data Modeling", "DAX"],
-    github: "https://github.com/melikaniaz/AdventureWorks-Sales-Insightsd",
-    demo: "#"
-  },
-  {
-  id: "bmw-worldwide-sales",
-  title: "BMW Worldwide Sales (2010–2024)",
-  description:
-    "Power BI dashboard analyzing global BMW KPIs: total revenue, sales volume, electric growth, regional sales trends, and fuel type insights.",
-  image: "/projects/Bmw.png",
-  tags: ["Power BI", "Data Visualization", "KPIs", "DAX", "Business Insights"],
-  github: "https://github.com/melikaniaz/BMW-Worldwide-Sales-2010-2024-",
-  demo: "#"
-}
-];
+import { projects as defaultProjects } from "./Work";
+
+export { defaultProjects };
 
 
 const fadeUp = {
@@ -85,13 +46,25 @@ function ProjectCard({ proj, index }) {
                                 priority={index === 0}
                             />
                         ) : (
-                            <div className="h-full w-full rounded-xl bg-gradient-to-br from-fuchsia-600/30 via-purple-600/30 to-indigo-600/30" />
+                            <div className="h-full w-full rounded-xl bg-gradient-to-br from-fuchsia-600/30 via-purple-600/30 to-indigo-600/30 flex flex-col items-center justify-center text-center px-6">
+                                <span className="text-white/90 text-xl md:text-2xl font-semibold">
+                                    {proj.title}
+                                </span>
+                                <span className="mt-2 text-sm text-gray-300">
+                                    Internal project · code and data confidential
+                                </span>
+                            </div>
                         )}
                     </div>
                 </div>
 
                 {/* Content */}
                 <div className="md:w-1/2 p-6 md:p-8 text-white">
+                    {proj.context && (
+                        <p className="text-sm uppercase tracking-wide text-pink-300 mb-2">
+                            {proj.context}
+                        </p>
+                    )}
                     <h3 className="text-2xl md:text-3xl font-bold mb-3">{proj.title}</h3>
                     <p className="text-gray-200/90 leading-relaxed mb-5">
                         {proj.description}
@@ -124,7 +97,7 @@ function ProjectCard({ proj, index }) {
                                 <span>GitHub</span>
                             </a>
                         )}
-                        {proj.demo && (
+                        {proj.demo && proj.demo !== "#" && (
                             <a
                                 href={proj.demo}
                                 target="_blank"
